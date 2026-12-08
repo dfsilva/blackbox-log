@@ -83,11 +83,10 @@ fn get_out_dir() -> PathBuf {
 
 fn rustfmt(src: &str) -> String {
     let mut cmd = Command::new("rustfmt")
-        .arg("+nightly")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
-        .expect("failed to start `rustfmt +nightly`");
+        .expect("failed to start `rustfmt`");
 
     let mut stdin = BufWriter::new(cmd.stdin.as_mut().unwrap());
     stdin.write_all(src.as_bytes()).unwrap();
@@ -97,7 +96,8 @@ fn rustfmt(src: &str) -> String {
 
     assert!(
         output.status.success(),
-        "`rustfmt +nightly` exited unsuccessfully"
+        "`rustfmt` exited unsuccessfully: {}",
+        String::from_utf8_lossy(&output.stderr)
     );
 
     String::from_utf8(output.stdout).unwrap()

@@ -1,7 +1,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-/// All currently enabled states.
-///
-/// See [`FlagSet`][crate::units::FlagSet] and [`State`].
+#[doc = "All currently enabled states."]
+#[doc = ""]
+#[doc = "See [`FlagSet`][crate::units::FlagSet] and [`State`]."]
 #[allow(unused_qualifications)]
 pub struct StateSet {
     firmware: crate::headers::InternalFirmware,
@@ -15,7 +15,6 @@ impl StateSet {
             raw: ::bitvec::array::BitArray::new(raw),
         }
     }
-
     fn iter(&self) -> impl Iterator<Item = <Self as crate::units::FlagSet>::Flag> + '_ {
         self.raw
             .iter_ones()
@@ -25,12 +24,11 @@ impl StateSet {
 #[allow(unused_qualifications, clippy::cast_possible_truncation)]
 impl crate::units::FlagSet for StateSet {
     type Flag = State;
-
     fn is_set(&self, flag: Self::Flag) -> bool {
         flag.to_bit(self.firmware)
-            .is_some_and(|bit| self.raw[bit as usize])
+            .and_then(|bit| self.raw.get(bit as usize))
+            .is_some_and(|b| *b)
     }
-
     fn as_names(&self) -> ::alloc::vec::Vec<&'static str> {
         self.iter()
             .map(|flag| <State as crate::units::Flag>::as_name(&flag))
@@ -61,70 +59,70 @@ impl ::serde::Serialize for StateSet {
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "_serde", derive(serde::Serialize))]
-/// A flight controller state.
-///
-/// See [`Flag`][crate::units::Flag].
+#[doc = "A flight controller state."]
+#[doc = ""]
+#[doc = "See [`Flag`][crate::units::Flag]."]
 #[non_exhaustive]
 pub enum State {
-    /// `ACCELEROMETER_CALIBRATED`
+    #[doc = "`ACCELEROMETER_CALIBRATED`"]
     AccelerometerCalibrated,
-    /// `AIRMODE_ACTIVE`
+    #[doc = "`AIRMODE_ACTIVE`"]
     AirMode,
-    /// `AIRPLANE`
+    #[doc = "`AIRPLANE`"]
     Airplane,
-    /// `ALTITUDE_CONTROL`
+    #[doc = "`ALTITUDE_CONTROL`"]
     AltitudeControl,
-    /// `ANTI_WINDUP`
+    #[doc = "`ANTI_WINDUP`"]
     AntiWindup,
-    /// `ANTI_WINDUP_DEACTIVATED`
+    #[doc = "`ANTI_WINDUP_DEACTIVATED`"]
     AntiWindupDeactivated,
-    /// `BOAT`
+    #[doc = "`BOAT`"]
     Boat,
-    /// `CALIBRATE_MAG`
+    #[doc = "`CALIBRATE_MAG`"]
     CalibrateMag,
-    /// `COMPASS_CALIBRATED`
+    #[doc = "`COMPASS_CALIBRATED`"]
     CompassCalibrated,
-    /// `ESC_SENSOR_ENABLED`
+    #[doc = "`ESC_SENSOR_ENABLED`"]
     EscSensorEnabled,
-    /// `FIXED_WING_LEGACY`
+    #[doc = "`FIXED_WING_LEGACY`"]
     FixedWingLegacy,
-    /// `FLAPERON_AVAILABLE`
+    #[doc = "`FLAPERON_AVAILABLE`"]
     FlaperonAvailable,
-    /// `FW_HEADING_USE_YAW`
+    #[doc = "`FW_HEADING_USE_YAW`"]
     FwHeadingUseYaw,
-    /// `GPS_ESTIMATED_FIX`
+    #[doc = "`GPS_ESTIMATED_FIX`"]
     GpsEstimatedFix,
-    /// `GPS_FIX`
+    #[doc = "`GPS_FIX`"]
     GpsFix,
-    /// `GPS_FIX_EVER`
+    #[doc = "`GPS_FIX_EVER`"]
     GpsFixEver,
-    /// `GPS_FIX_HOME`
+    #[doc = "`GPS_FIX_HOME`"]
     GpsFixHome,
-    /// `IN_FLIGHT_EMERG_REARM`
+    #[doc = "`IN_FLIGHT_EMERG_REARM`"]
     InFlightEmergencyRearm,
-    /// `LANDING_DETECTED`
+    #[doc = "`LANDING_DETECTED`"]
     LandingDetected,
-    /// `MOVE_FORWARD_ONLY`
+    #[doc = "`MOVE_FORWARD_ONLY`"]
     MoveForwardOnly,
-    /// `MULTIROTOR`
+    #[doc = "`MULTIROTOR`"]
     Multirotor,
-    /// `NAV_CRUISE_BRAKING`
+    #[doc = "`NAV_CRUISE_BRAKING`"]
     NavCruiseBraking,
-    /// `NAV_CRUISE_BRAKING_BOOST`
+    #[doc = "`NAV_CRUISE_BRAKING_BOOST`"]
     NavCruiseBrakingBoost,
-    /// `NAV_CRUISE_BRAKING_LOCKED`
+    #[doc = "`NAV_CRUISE_BRAKING_LOCKED`"]
     NavCruiseBrakingLocked,
-    /// `NAV_EXTRA_ARMING_SAFETY_BYPASSED`
+    #[doc = "`NAV_EXTRA_ARMING_SAFETY_BYPASSED`"]
     NavExtraArmingSafetyBypassed,
-    /// `NAV_MOTOR_STOP_OR_IDLE`
+    #[doc = "`NAV_MOTOR_STOP_OR_IDLE`"]
     NavMotorStopOrIdle,
-    /// `ROVER`
+    #[doc = "`ROVER`"]
     Rover,
-    /// `SET_REVERSIBLE_MOTORS_FORWARD`
+    #[doc = "`SET_REVERSIBLE_MOTORS_FORWARD`"]
     SetReversibleMotorsForward,
-    /// `SMALL_ANGLE`
+    #[doc = "`SMALL_ANGLE`"]
     SmallAngle,
-    /// `TAILSITTER`
+    #[doc = "`TAILSITTER`"]
     Tailsitter,
 }
 #[allow(unused_qualifications)]
@@ -183,17 +181,20 @@ impl State {
         match (bit, fw) {
             (
                 0u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::GpsFixHome),
             (
                 1u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::GpsFix),
             (
                 2u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_3
+                | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::GpsFixEver),
             (2u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::CalibrateMag),
             (3u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::SmallAngle),
@@ -229,23 +230,25 @@ impl State {
             _ => None,
         }
     }
-
     const fn to_bit(self, fw: crate::headers::InternalFirmware) -> Option<u32> {
         use crate::headers::InternalFirmware::*;
         match (self, fw) {
             (
                 Self::GpsFixHome,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(0u32),
             (
                 Self::GpsFix,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(1u32),
             (
                 Self::GpsFixEver,
-                Betaflight2025 | Betaflight2026 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_3
+                | Betaflight4_4 | Betaflight4_5,
             ) => Some(2u32),
             (Self::CalibrateMag, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(2u32),
             (Self::SmallAngle, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(3u32),

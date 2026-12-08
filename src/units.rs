@@ -137,9 +137,13 @@ mod tests {
         assert_eq!(m(97, InternalFirmware::Betaflight2025), Some("CHIRP"));
         assert_eq!(m(99, InternalFirmware::Betaflight2025), Some("MAVLINK_TELEMETRY"));
 
-        // 2026 re-numbered the tail again and added four more.
-        assert_eq!(m(96, InternalFirmware::Betaflight2026), Some("CHIRP"));
-        assert_eq!(m(102, InternalFirmware::Betaflight2026), Some("PITOT"));
+        // 2026.6 re-numbered the tail again; 2026.12 added PITOT..PB04.
+        assert_eq!(m(96, InternalFirmware::Betaflight2026_6), Some("CHIRP"));
+        assert_eq!(m(101, InternalFirmware::Betaflight2026_6), Some("AUTOPILOT_STOP"));
+        assert_eq!(m(102, InternalFirmware::Betaflight2026_6), None);
+        assert_eq!(m(102, InternalFirmware::Betaflight2026_12), Some("PITOT"));
+        assert_eq!(m(108, InternalFirmware::Betaflight2026_12), Some("SAG_COMPENSATION"));
+        assert_eq!(m(115, InternalFirmware::Betaflight2026_12), Some("PB04"));
         assert_eq!(m(102, InternalFirmware::Betaflight2025), None);
     }
 
@@ -150,13 +154,15 @@ mod tests {
         use alloc::vec;
 
         let names = |raw: u32, fw| FlightModeSet::new(raw, fw).as_names();
-        assert_eq!(names(1 << 11, InternalFirmware::Betaflight2026), vec!["AUTOPILOT"]);
-        assert_eq!(names(1 << 12, InternalFirmware::Betaflight2026), vec!["ANTI GRAVITY"]);
+        assert_eq!(names(1 << 11, InternalFirmware::Betaflight2026_6), vec!["AUTOPILOT"]);
+        assert_eq!(names(1 << 12, InternalFirmware::Betaflight2026_6), vec!["ANTI GRAVITY"]);
+        assert_eq!(names(1 << 11, InternalFirmware::Betaflight2026_12), vec!["AUTOPILOT"]);
         // 2025 keeps ANTI GRAVITY one bit lower.
         assert_eq!(names(1 << 11, InternalFirmware::Betaflight2025), vec!["ANTI GRAVITY"]);
 
         // A DroneCAN log used to fail: motor_pwm_protocol is a required header.
-        assert!(PwmProtocol::new(10, InternalFirmware::Betaflight2026).is_some());
+        assert!(PwmProtocol::new(10, InternalFirmware::Betaflight2026_6).is_some());
+        assert!(PwmProtocol::new(10, InternalFirmware::Betaflight2026_12).is_some());
         assert!(PwmProtocol::new(10, InternalFirmware::Betaflight2025).is_none());
     }
 

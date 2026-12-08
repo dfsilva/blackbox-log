@@ -135,16 +135,24 @@ impl<'data> MainFrameDef<'data> {
             }
         }
 
-        let iteration = 1 + last.map_or(0, |f| f.iteration) + skipped_frames;
+        let iteration = last
+            .map_or(0, |f| f.iteration)
+            .wrapping_add(1)
+            .wrapping_add(skipped_frames);
         tracing::trace!(iteration);
 
-        let time = {
-            // Get the time from last_last if last was an interframe
-            let last_last = last
-                .filter(|f| !f.intra)
-                .and_then(|_| last_last.map(|f| f.time));
+        // Betaflight `writeIntraframe` duplicates the I-frame into both history[1]
+        // and history[2] (`blackbox.c`), so the first P-frame after an I-frame has
+        // no distinct `last_last` frame. Clearing `last_last` for all fields — not
+        // only `time` — makes `straight_line` and `average` predict from `last`
+        // (the I-frame) instead of blending with the pre-I-frame P-frame.
+        let effective_last_last = last.filter(|f| !f.intra).and(last_last);
 
-            let time = predictor::straight_line(last.map(|f| f.time), last_last);
+        let time = {
+            let time = predictor::straight_line(
+                last.map(|f| f.time),
+                effective_last_last.map(|f| f.time),
+            );
             let offset = decode::variable_signed(data)?;
             let time = time.saturating_add_signed(offset.into());
 
@@ -156,7 +164,7 @@ impl<'data> MainFrameDef<'data> {
             PredictorContext::with_skipped(headers, skipped_frames),
             &frame::read_field_values(data, &self.fields, |f| f.encoding_inter)?,
             self.fields.iter().map(InterFieldDef),
-            get_update_ctx(last, last_last),
+            get_update_ctx(last, effective_last_last),
         );
 
         Ok(RawMainFrame {

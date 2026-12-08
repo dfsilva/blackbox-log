@@ -1,4 +1,3 @@
-use alloc::borrow::ToOwned as _;
 use alloc::vec::Vec;
 
 use tracing::instrument;
@@ -16,6 +15,7 @@ use crate::{Headers, Reader, Unit};
 /// The parsed frame definition for GPS frames.
 #[derive(Debug, Clone)]
 pub struct GpsFrameDef<'data> {
+    pub(super) has_time: bool,
     pub(super) fields: Vec<GpsFieldDef<'data>>,
 }
 
@@ -76,13 +76,15 @@ impl<'data> GpsFrameDef<'data> {
         last_main_time: Option<u64>,
         last_home: Option<&GpsHomeFrame>,
     ) -> InternalResult<RawGpsFrame> {
-        let time = {
+        let time = if self.has_time {
             let time = last_main_time.unwrap_or(0);
             let offset = decode::variable(data)?.into();
 
             let time = time.saturating_add(offset);
             tracing::trace!(time, offset);
             time
+        } else {
+            last_main_time.unwrap_or(0)
         };
 
         let raw = frame::read_field_values(data, &self.fields, |f| f.encoding)?;
@@ -176,7 +178,7 @@ impl<'data> GpsFrameDefBuilder<'data> {
         let mut encodings = frame::parse_encodings(kind, self.encodings)?;
         let mut signs = frame::parse_signs(kind, self.signs)?;
 
-        let mut fields = (names.by_ref().zip(signs.by_ref()))
+        let fields = (names.by_ref().zip(signs.by_ref()))
             .zip(predictors.by_ref().zip(encodings.by_ref()))
             .map(|((name, signed), (predictor, encoding))| {
                 Ok(GpsFieldDef {
@@ -188,22 +190,19 @@ impl<'data> GpsFrameDefBuilder<'data> {
                 })
             });
 
-        if !matches!(
-            fields.next().transpose()?,
+        let mut fields = fields.collect::<Result<Vec<_>, _>>()?;
+        let has_time = matches!(
+            fields.first(),
             Some(GpsFieldDef {
                 name: "time",
                 predictor: Predictor::LastMainFrameTime,
                 encoding: Encoding::Variable,
                 ..
             })
-        ) {
-            return Err(ParseError::MissingField {
-                frame: DataFrameKind::Gps,
-                field: "time".to_owned(),
-            });
+        );
+        if has_time {
+            fields.remove(0);
         }
-
-        let mut fields = fields.collect::<Result<Vec<_>, _>>()?;
         for (i, j) in (1..fields.len()).map(|i| (i - 1, i)) {
             if fields[i].predictor == Predictor::HomeLat
                 && fields[j].predictor == Predictor::HomeLat
@@ -221,7 +220,7 @@ impl<'data> GpsFrameDefBuilder<'data> {
             return Err(ParseError::MalformedFrameDef(DataFrameKind::Gps));
         }
 
-        Ok(Some(GpsFrameDef { fields }))
+        Ok(Some(GpsFrameDef { has_time, fields }))
     }
 }
 

@@ -85,16 +85,16 @@ impl Predictor {
             ),
             Self::Increment => {
                 if signed {
-                    ctx.skipped_frames
-                        .wrapping_add(1)
-                        .wrapping_add(ctx.last.unwrap_or(0))
-                } else {
                     let skipped_frames = i32::try_from(ctx.skipped_frames)
                         .expect("never skip more than i32::MAX frames");
                     skipped_frames
                         .wrapping_add(1)
                         .wrapping_add(ctx.last.unwrap_or(0).cast_signed())
                         .cast_unsigned()
+                } else {
+                    ctx.skipped_frames
+                        .wrapping_add(1)
+                        .wrapping_add(ctx.last.unwrap_or(0))
                 }
             }
             Self::HomeLat | Self::HomeLon => ctx.gps_home.map_or_else(

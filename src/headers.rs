@@ -95,9 +95,11 @@ pub struct Headers<'data> {
     craft_name: Option<&'data str>,
 
     debug_mode: DebugMode,
+    debug_mode_name: Option<&'data str>,
     disabled_fields: DisabledFields,
     features: FeatureSet,
     pwm_protocol: PwmProtocol,
+    rc_command_scale: Option<u32>,
 
     /// The battery voltage measured at arm.
     pub(crate) vbat_reference: Option<u16>,
@@ -167,7 +169,8 @@ impl<'data> Headers<'data> {
     }
 
     fn validate(&self) -> ParseResult<()> {
-        let has_accel = self.acceleration_1g.is_some();
+        let has_accel = self.acceleration_1g.is_some_and(|v| v > 0);
+        let has_gyro = self.gyro_scale.is_some();
         let has_min_throttle = self.min_throttle.is_some();
         // NOTE: Could additionally verify motor_0 is in main frame definition
         let motor_0 = self.main_frame_def.index_motor_0;
@@ -200,7 +203,7 @@ impl<'data> Headers<'data> {
         };
 
         let unit = |frame, field, unit| {
-            if unit == Unit::Acceleration && !has_accel {
+            if (unit == Unit::Acceleration && !has_accel) || (unit == Unit::Rotation && !has_gyro) {
                 tracing::error!(field, ?unit, "bad unit");
                 Err(ParseError::MalformedFrameDef(frame))
             } else {
@@ -298,6 +301,18 @@ impl<'data> Headers<'data> {
     #[inline]
     pub fn debug_mode(&self) -> DebugMode {
         self.debug_mode
+    }
+
+    /// The `debug_mode_name` header written by Betaflight 2026.12+, if present.
+    #[inline]
+    pub fn debug_mode_name(&self) -> Option<&'data str> {
+        self.debug_mode_name
+    }
+
+    /// The `rc_command_scale` header written by Betaflight 2026.12+ (typically 1000), if present.
+    #[inline]
+    pub fn rc_command_scale(&self) -> Option<u32> {
+        self.rc_command_scale
     }
 
     #[inline]
@@ -456,11 +471,16 @@ impl FirmwareVersion {
     }
 
     fn parse(s: &str) -> Option<Self> {
-        let mut components = s.splitn(3, '.').map(|s| s.parse().ok());
+        let mut components = s.splitn(3, '.');
 
-        let major = components.next()??;
-        let minor = components.next()??;
-        let patch = components.next()??;
+        let major = components.next()?.parse().ok()?;
+        let minor = components.next()?.parse().ok()?;
+        let patch_raw = components.next()?;
+        let patch_digits = patch_raw
+            .split(|c: char| !c.is_ascii_digit())
+            .next()
+            .unwrap_or("");
+        let patch = patch_digits.parse().ok()?;
 
         Some(Self {
             major,
@@ -494,7 +514,8 @@ pub(crate) enum InternalFirmware {
     Betaflight4_4,
     Betaflight4_5,
     Betaflight2025,
-    Betaflight2026,
+    Betaflight2026_6,
+    Betaflight2026_12,
     Inav5,
     Inav6,
     Inav7,
@@ -510,7 +531,8 @@ impl InternalFirmware {
             | Self::Betaflight4_4
             | Self::Betaflight4_5
             | Self::Betaflight2025
-            | Self::Betaflight2026 => true,
+            | Self::Betaflight2026_6
+            | Self::Betaflight2026_12 => true,
             Self::Inav5 | Self::Inav6 | Self::Inav7 | Self::Inav8 | Self::Inav9 => false,
         }
     }
@@ -524,11 +546,7 @@ impl InternalFirmware {
 
 impl From<Firmware> for InternalFirmware {
     fn from(fw: Firmware) -> Self {
-        #[expect(clippy::wildcard_enum_match_arm)]
         match fw {
-            Firmware::Betaflight(FirmwareVersion {
-                major: 4, minor: 2, ..
-            }) => Self::Betaflight4_2,
             Firmware::Betaflight(FirmwareVersion {
                 major: 4, minor: 3, ..
             }) => Self::Betaflight4_3,
@@ -538,14 +556,27 @@ impl From<Firmware> for InternalFirmware {
             Firmware::Betaflight(FirmwareVersion {
                 major: 4, minor: 5, ..
             }) => Self::Betaflight4_5,
-            Firmware::Betaflight(FirmwareVersion { major: 2025, .. }) => Self::Betaflight2025,
-            Firmware::Betaflight(FirmwareVersion { major: 2026.., .. }) => Self::Betaflight2026,
-            Firmware::Inav(FirmwareVersion { major: 5, .. }) => Self::Inav5,
+            // Betaflight 4.6 development snapshots became CalVer 2025.12.
+            Firmware::Betaflight(FirmwareVersion {
+                major: 4,
+                minor: 6..,
+                ..
+            })
+            | Firmware::Betaflight(FirmwareVersion {
+                major: 5..=2025, ..
+            }) => Self::Betaflight2025,
+            Firmware::Betaflight(FirmwareVersion {
+                major: 2026,
+                minor: 0..=11,
+                ..
+            }) => Self::Betaflight2026_6,
+            Firmware::Betaflight(FirmwareVersion { major: 2026.., .. }) => Self::Betaflight2026_12,
+            Firmware::Betaflight(_) => Self::Betaflight4_2,
             Firmware::Inav(FirmwareVersion { major: 6, .. }) => Self::Inav6,
             Firmware::Inav(FirmwareVersion { major: 7, .. }) => Self::Inav7,
             Firmware::Inav(FirmwareVersion { major: 8, .. }) => Self::Inav8,
-            Firmware::Inav(FirmwareVersion { major: 9, .. }) => Self::Inav9,
-            _ => unreachable!(),
+            Firmware::Inav(FirmwareVersion { major: 9.., .. }) => Self::Inav9,
+            Firmware::Inav(_) => Self::Inav5,
         }
     }
 }
@@ -577,24 +608,13 @@ impl MotorOutputRange {
 
 #[derive(Debug)]
 struct RawHeaderValue<'data, T> {
-    header: &'data str,
     raw: &'data str,
     value: T,
 }
 
-impl<T> RawHeaderValue<'_, T> {
-    fn invalid_header_error(&self) -> ParseError {
-        ParseError::InvalidHeader {
-            header: self.header.to_owned(),
-            value: self.raw.to_owned(),
-        }
-    }
-}
-
 impl<'data, T: FromStr> RawHeaderValue<'data, T> {
-    fn parse(header: &'data str, raw: &'data str) -> Result<Self, <T as FromStr>::Err> {
+    fn parse(raw: &'data str) -> Result<Self, <T as FromStr>::Err> {
         Ok(Self {
-            header,
             raw,
             value: raw.parse()?,
         })
@@ -615,9 +635,11 @@ struct State<'data> {
     craft_name: Option<&'data str>,
 
     debug_mode: Option<RawHeaderValue<'data, u32>>,
+    debug_mode_name: Option<&'data str>,
     disabled_fields: u32,
     features: u32,
     pwm_protocol: Option<RawHeaderValue<'data, u32>>,
+    rc_command_scale: Option<u32>,
 
     vbat_reference: Option<u16>,
     acceleration_1g: Option<u16>,
@@ -644,9 +666,11 @@ impl<'data> State<'data> {
             craft_name: None,
 
             debug_mode: None,
+            debug_mode_name: None,
             disabled_fields: 0,
             features: 0,
             pwm_protocol: None,
+            rc_command_scale: None,
 
             vbat_reference: None,
             acceleration_1g: None,
@@ -671,13 +695,34 @@ impl<'data> State<'data> {
                 "Craft name" => self.craft_name = Some(value),
 
                 "debug_mode" => {
-                    let debug_mode = RawHeaderValue::parse(header, value).map_err(|_| ())?;
+                    let debug_mode = RawHeaderValue::parse(value).map_err(|_| ())?;
                     self.debug_mode = Some(debug_mode);
                 }
-                "fields_disabled_mask" => self.disabled_fields = value.parse().map_err(|_| ())?,
-                "features" => self.features = value.parse::<i32>().map_err(|_| ())?.cast_unsigned(),
+                "debug_mode_name" => {
+                    self.debug_mode_name = Some(value);
+                }
+                "rc_command_scale" => {
+                    if let Ok(scale) = value.trim().parse::<u32>() {
+                        if scale > 0 {
+                            self.rc_command_scale = Some(scale);
+                        }
+                    }
+                    self.unknown.insert(header, value);
+                }
+                "fields_disabled_mask" => {
+                    self.disabled_fields = value
+                        .parse::<u32>()
+                        .or_else(|_| value.parse::<i32>().map(i32::cast_unsigned))
+                        .map_err(|_| ())?;
+                }
+                "features" => {
+                    self.features = value
+                        .parse::<u32>()
+                        .or_else(|_| value.parse::<i32>().map(i32::cast_unsigned))
+                        .map_err(|_| ())?;
+                }
                 "motor_pwm_protocol" => {
-                    let protocol = RawHeaderValue::parse(header, value).map_err(|_| ())?;
+                    let protocol = RawHeaderValue::parse(value).map_err(|_| ())?;
                     self.pwm_protocol = Some(protocol);
                 }
 
@@ -775,15 +820,22 @@ impl<'data> State<'data> {
                     DebugMode::None
                 })
             }),
+            debug_mode_name: self.debug_mode_name.map(str::trim).filter(not_empty),
             disabled_fields: DisabledFields::new(self.disabled_fields, internal_firmware),
             features: FeatureSet::new(self.features, internal_firmware),
             pwm_protocol: self
                 .pwm_protocol
                 .ok_or(ParseError::MissingHeader)
-                .and_then(|raw| {
-                    PwmProtocol::new(raw.value, internal_firmware)
-                        .ok_or_else(|| raw.invalid_header_error())
+                .map(|raw| {
+                    PwmProtocol::new(raw.value, internal_firmware).unwrap_or_else(|| {
+                        tracing::warn!(
+                            "unknown motor_pwm_protocol `{}` for {internal_firmware:?}",
+                            raw.raw
+                        );
+                        PwmProtocol::Disabled
+                    })
                 })?,
+            rc_command_scale: self.rc_command_scale,
 
             vbat_reference: self.vbat_reference,
             acceleration_1g: self.acceleration_1g,
@@ -845,7 +897,7 @@ fn parse_header<'data>(bytes: &mut Reader<'data>) -> InternalResult<(&'data str,
     let line = bytes.read_line().ok_or(InternalError::Eof)?;
 
     let line = str::from_utf8(line).map_err(|_| InternalError::Retry)?;
-    let line = line.strip_prefix(' ').unwrap_or(line);
+    let line = line.strip_prefix(' ').ok_or(InternalError::Retry)?;
     let (name, value) = line.split_once(':').ok_or(InternalError::Retry)?;
 
     tracing::trace!("read header `{name}` = `{value}`");

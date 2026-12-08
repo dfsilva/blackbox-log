@@ -1,7 +1,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-/// All enabled features.
-///
-/// See [`FlagSet`][crate::units::FlagSet] and [`Feature`].
+#[doc = "All enabled features."]
+#[doc = ""]
+#[doc = "See [`FlagSet`][crate::units::FlagSet] and [`Feature`]."]
 #[allow(unused_qualifications)]
 pub struct FeatureSet {
     firmware: crate::headers::InternalFirmware,
@@ -15,7 +15,6 @@ impl FeatureSet {
             raw: ::bitvec::array::BitArray::new(raw),
         }
     }
-
     fn iter(&self) -> impl Iterator<Item = <Self as crate::units::FlagSet>::Flag> + '_ {
         self.raw
             .iter_ones()
@@ -25,12 +24,11 @@ impl FeatureSet {
 #[allow(unused_qualifications, clippy::cast_possible_truncation)]
 impl crate::units::FlagSet for FeatureSet {
     type Flag = Feature;
-
     fn is_set(&self, flag: Self::Flag) -> bool {
         flag.to_bit(self.firmware)
-            .is_some_and(|bit| self.raw[bit as usize])
+            .and_then(|bit| self.raw.get(bit as usize))
+            .is_some_and(|b| *b)
     }
-
     fn as_names(&self) -> ::alloc::vec::Vec<&'static str> {
         self.iter()
             .map(|flag| <Feature as crate::units::Flag>::as_name(&flag))
@@ -61,82 +59,86 @@ impl ::serde::Serialize for FeatureSet {
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "_serde", derive(serde::Serialize))]
-/// A feature defined by any supported firmware.
-///
-/// See [`Flag`][crate::units::Flag].
+#[doc = "A feature defined by any supported firmware."]
+#[doc = ""]
+#[doc = "See [`Flag`][crate::units::Flag]."]
 #[non_exhaustive]
 pub enum Feature {
-    /// `AIRMODE`
+    #[doc = "`AIRMODE`"]
     AirMode,
-    /// `ANTI_GRAVITY`
+    #[doc = "`ANTI_GRAVITY`"]
     AntiGravity,
-    /// `BAT_PROFILE_AUTOSWITCH`
+    #[doc = "`BAT_PROFILE_AUTOSWITCH`"]
     BatProfileAutoswitch,
-    /// `BLACKBOX`
+    #[doc = "`BLACKBOX`"]
     Blackbox,
-    /// `CHANNEL_FORWARDING`
+    #[doc = "`CHANNEL_FORWARDING`"]
     ChannelForwarding,
-    /// `CURRENT_METER`
+    #[doc = "`CURRENT_METER`"]
     CurrentMeter,
-    /// `DASHBOARD`
+    #[doc = "`DASHBOARD`"]
     Dashboard,
-    /// `DYNAMIC_FILTER`
+    #[doc = "`DYNAMIC_FILTER`"]
     DynamicFilter,
-    /// `ESC_SENSOR`
+    #[doc = "`ESC_SENSOR`"]
     EscSensor,
-    /// `FW_AUTOTRIM`
+    #[doc = "`FW_AUTOTRIM`"]
     FwAutotrim,
-    /// `FW_LAUNCH`
+    #[doc = "`FW_LAUNCH`"]
     FwLaunch,
-    /// `GEOZONE`
+    #[doc = "`GEOZONE`"]
     Geozone,
-    /// `GPS`
+    #[doc = "`GPS`"]
     Gps,
-    /// `INFLIGHT_ACC_CAL`
+    #[doc = "`INFLIGHT_ACC_CAL`"]
     InflightAccCal,
-    /// `LED_STRIP`
+    #[doc = "`LED_STRIP`"]
     LedStrip,
-    /// `MOTOR_STOP`
+    #[doc = "`MOTOR_STOP`"]
     MotorStop,
-    /// `OSD`
+    #[doc = "`OPTICALFLOW`"]
+    Opticalflow,
+    #[doc = "`OSD`"]
     Osd,
-    /// `PWM_OUTPUT_ENABLE`
+    #[doc = "`PWM_OUTPUT_ENABLE`"]
     PwmOutputEnable,
-    /// `RANGEFINDER`
+    #[doc = "`RANGEFINDER`"]
     RangeFinder,
-    /// `REVERSIBLE_MOTORS`
+    #[doc = "`REVERSIBLE_MOTORS`"]
     ReversibleMotors,
-    /// `RSSI_ADC`
+    #[doc = "`RSSI_ADC`"]
     RssiAdc,
-    /// `RX_MSP`
+    #[doc = "`RX_MSP`"]
     RxMsp,
-    /// `RX_PARALLEL_PWM`
+    #[doc = "`RX_PARALLEL_PWM`"]
     RxParallelPwm,
-    /// `RX_PPM`
+    #[doc = "`RX_PPM`"]
     RxPpm,
-    /// `RX_SERIAL`
+    #[doc = "`RX_SERIAL`"]
     RxSerial,
-    /// `RX_SPI`
+    #[doc = "`RX_SPI`"]
     RxSpi,
-    /// `SERVO_TILT`
+    #[doc = "`RX_UDP`"]
+    RxUdp,
+    #[doc = "`SERVO_TILT`"]
     ServoTilt,
-    /// `SOFTSERIAL`
+    #[doc = "`SOFTSERIAL`"]
     SoftSerial,
-    /// `SUPEREXPO_RATES`
+    #[doc = "`SUPEREXPO_RATES`"]
     SuperexpoRates,
-    /// `TELEMETRY`
+    #[doc = "`TELEMETRY`"]
     Telemetry,
-    /// `3D`
+    #[doc = "`3D`"]
     ThreeD,
-    /// `THR_VBAT_COMP`
+    #[doc = "`THR_VBAT_COMP`"]
     ThrottleVbatCompensation,
-    /// `TRANSPONDER`
+    #[doc = "`TRANSPONDER`"]
     Transponder,
-    /// `TX_PROF_SEL`
+    #[doc = "`TX_PROF_SEL`"]
     TxProfileSelection,
-    /// `VBAT`
+    #[doc = "`VBAT`"]
     Vbat,
-    /// `VTX`
+    #[doc = "`VTX`"]
     Vtx,
 }
 #[allow(unused_qualifications)]
@@ -159,6 +161,7 @@ impl crate::units::Flag for Feature {
             Self::InflightAccCal => "INFLIGHT_ACC_CAL",
             Self::LedStrip => "LED_STRIP",
             Self::MotorStop => "MOTOR_STOP",
+            Self::Opticalflow => "OPTICALFLOW",
             Self::Osd => "OSD",
             Self::PwmOutputEnable => "PWM_OUTPUT_ENABLE",
             Self::RangeFinder => "RANGEFINDER",
@@ -169,6 +172,7 @@ impl crate::units::Flag for Feature {
             Self::RxPpm => "RX_PPM",
             Self::RxSerial => "RX_SERIAL",
             Self::RxSpi => "RX_SPI",
+            Self::RxUdp => "RX_UDP",
             Self::ServoTilt => "SERVO_TILT",
             Self::SoftSerial => "SOFTSERIAL",
             Self::SuperexpoRates => "SUPEREXPO_RATES",
@@ -201,123 +205,135 @@ impl Feature {
         match (bit, fw) {
             (
                 0u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RxPpm),
             (0u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::ThrottleVbatCompensation),
+            (1u32, Betaflight2026_12 | Betaflight2026_6) => Some(Self::RxUdp),
             (1u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Vbat),
             (
                 2u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::InflightAccCal),
             (2u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::TxProfileSelection),
             (
                 3u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RxSerial),
             (3u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::BatProfileAutoswitch),
             (
                 4u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6,
             ) => Some(Self::MotorStop),
             (4u32, Inav8 | Inav9) => Some(Self::Geozone),
             (
                 5u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::ServoTilt),
             (
                 6u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::SoftSerial),
             (
                 7u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::Gps),
+            (8u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::Opticalflow)
+            }
             (
                 9u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RangeFinder),
             (
                 10u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::Telemetry),
             (11u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::CurrentMeter),
             (
                 12u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::ThreeD),
             (12u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::ReversibleMotors),
             (
                 13u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RxParallelPwm),
             (
                 14u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RxMsp),
             (
                 15u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::RssiAdc),
             (
                 16u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::LedStrip),
             (
                 17u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::Dashboard),
             (
                 18u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Osd),
             (19u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Blackbox),
             (
                 20u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::ChannelForwarding),
             (
                 21u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::Transponder),
             (
                 22u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::AirMode),
             (23u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::SuperexpoRates),
             (24u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Vtx),
             (
                 25u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RxSpi),
             (
                 27u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::EscSensor),
             (
                 28u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::AntiGravity),
             (28u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::PwmOutputEnable),
             (29u32, Betaflight4_2) => Some(Self::DynamicFilter),
@@ -327,129 +343,140 @@ impl Feature {
             _ => None,
         }
     }
-
     const fn to_bit(self, fw: crate::headers::InternalFirmware) -> Option<u32> {
         use crate::headers::InternalFirmware::*;
         match (self, fw) {
             (
                 Self::RxPpm,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(0u32),
             (Self::ThrottleVbatCompensation, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(0u32),
+            (Self::RxUdp, Betaflight2026_12 | Betaflight2026_6) => Some(1u32),
             (Self::Vbat, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(1u32),
             (
                 Self::InflightAccCal,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(2u32),
             (Self::TxProfileSelection, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(2u32),
             (
                 Self::RxSerial,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(3u32),
             (Self::BatProfileAutoswitch, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(3u32),
             (
                 Self::MotorStop,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6,
             ) => Some(4u32),
             (Self::Geozone, Inav8 | Inav9) => Some(4u32),
             (
                 Self::ServoTilt,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(5u32),
             (
                 Self::SoftSerial,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(6u32),
             (
                 Self::Gps,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(7u32),
+            (Self::Opticalflow, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(8u32)
+            }
             (
                 Self::RangeFinder,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(9u32),
             (
                 Self::Telemetry,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(10u32),
             (Self::CurrentMeter, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(11u32),
             (
                 Self::ThreeD,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(12u32),
             (Self::ReversibleMotors, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(12u32),
             (
                 Self::RxParallelPwm,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(13u32),
             (
                 Self::RxMsp,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(14u32),
             (
                 Self::RssiAdc,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(15u32),
             (
                 Self::LedStrip,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(16u32),
             (
                 Self::Dashboard,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(17u32),
             (
                 Self::Osd,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(18u32),
             (Self::Blackbox, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(19u32),
             (
                 Self::ChannelForwarding,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(20u32),
             (
                 Self::Transponder,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(21u32),
             (
                 Self::AirMode,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(22u32),
             (Self::SuperexpoRates, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(23u32),
             (Self::Vtx, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(24u32),
             (
                 Self::RxSpi,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(25u32),
             (
                 Self::EscSensor,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(27u32),
             (
                 Self::AntiGravity,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(28u32),
             (Self::PwmOutputEnable, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(28u32),
             (Self::DynamicFilter, Betaflight4_2) => Some(29u32),

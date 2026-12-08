@@ -1,29 +1,29 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "_serde", derive(serde::Serialize))]
-/// An ESC communication protocol.
+#[doc = "An ESC communication protocol."]
 #[non_exhaustive]
 pub enum PwmProtocol {
-    /// `BRUSHED`
+    #[doc = "`BRUSHED`"]
     Brushed,
-    /// `DISABLED`
+    #[doc = "`DISABLED`"]
     Disabled,
-    /// `DRONECAN`
+    #[doc = "`DRONECAN`"]
     Dronecan,
-    /// `DSHOT150`
+    #[doc = "`DSHOT150`"]
     Dshot150,
-    /// `DSHOT300`
+    #[doc = "`DSHOT300`"]
     Dshot300,
-    /// `DSHOT600`
+    #[doc = "`DSHOT600`"]
     Dshot600,
-    /// `MULTISHOT`
+    #[doc = "`MULTISHOT`"]
     Multishot,
-    /// `ONESHOT125`
+    #[doc = "`ONESHOT125`"]
     Oneshot125,
-    /// `ONESHOT42`
+    #[doc = "`ONESHOT42`"]
     Oneshot42,
-    /// `PROSHOT1000`
+    #[doc = "`PROSHOT1000`"]
     Proshot1000,
-    /// `STANDARD`
+    #[doc = "`STANDARD`"]
     Standard,
 }
 #[allow(unused_qualifications)]
@@ -63,60 +63,62 @@ impl PwmProtocol {
         match (raw, fw) {
             (
                 0u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::Standard),
             (
                 1u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::Oneshot125),
             (
                 2u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Oneshot42),
             (2u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Multishot),
             (
                 3u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Multishot),
             (3u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Brushed),
             (
                 4u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Brushed),
             (4u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Dshot150),
             (
                 5u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Dshot150),
             (5u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Dshot300),
             (
                 6u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Dshot300),
             (6u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Dshot600),
             (
                 7u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Dshot600),
             (
                 8u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Proshot1000),
             (
                 9u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Disabled),
-            (10u32, Betaflight2026) => Some(Self::Dronecan),
+            (10u32, Betaflight2026_12 | Betaflight2026_6) => Some(Self::Dronecan),
             _ => {
                 #[allow(clippy::redundant_closure_call)]
                 (|raw| tracing::error!("invalid pwm protocol: {raw}"))(raw);

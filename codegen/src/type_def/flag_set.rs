@@ -55,7 +55,9 @@ impl FlagSet {
                 type Flag = #flag_name;
 
                 fn is_set(&self, flag: Self::Flag) -> bool {
-                    flag.to_bit(self.firmware).is_some_and(|bit| self.raw[bit as usize])
+                    flag.to_bit(self.firmware)
+                        .and_then(|bit| self.raw.get(bit as usize))
+                        .is_some_and(|b| *b)
                 }
 
                 fn as_names(&self) -> ::alloc::vec::Vec<&'static str> {

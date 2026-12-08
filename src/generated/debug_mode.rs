@@ -1,303 +1,329 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "_serde", derive(serde::Serialize))]
-/// The configured debugging info for a log.
+#[doc = "The configured debugging info for a log."]
 #[non_exhaustive]
 pub enum DebugMode {
-    /// `AC_CORRECTION`
+    #[doc = "`AC_CORRECTION`"]
     AcCorrection,
-    /// `AC_ERROR`
+    #[doc = "`AC_ERROR`"]
     AcError,
-    /// `ACC`
+    #[doc = "`ACC`"]
     Acc,
-    /// `ACCELEROMETER`
+    #[doc = "`ACCELEROMETER`"]
     Accelerometer,
-    /// `ACRO_TRAINER`
+    #[doc = "`ACRO_TRAINER`"]
     AcroTrainer,
-    /// `ADAPTIVE_FILTER`
+    #[doc = "`ADAPTIVE_FILTER`"]
     AdaptiveFilter,
-    /// `ADC_INTERNAL`
+    #[doc = "`ADC_INTERNAL`"]
     AdcInternal,
-    /// `AGL`
+    #[doc = "`AGL`"]
     Agl,
-    /// `ALTITUDE`
+    #[doc = "`ALTITUDE`"]
     Altitude,
-    /// `ALWAYS`
+    #[doc = "`ALWAYS`"]
     Always,
-    /// `ANGLE_MODE`
+    #[doc = "`ANGLE_MODE`"]
     AngleMode,
-    /// `ANGLE_TARGET`
+    #[doc = "`ANGLE_TARGET`"]
     AngleTarget,
-    /// `ANGLERATE`
+    #[doc = "`ANGLERATE`"]
     Anglerate,
-    /// `ANTI_GRAVITY`
+    #[doc = "`ANTI_GRAVITY`"]
     AntiGravity,
-    /// `ATTITUDE`
+    #[doc = "`ATTITUDE`"]
     Attitude,
-    /// `AUTOLEVEL`
+    #[doc = "`AUTOLEVEL`"]
     AutoLevel,
-    /// `AUTOTRIM`
+    #[doc = "`AUTOTRIM`"]
     AutoTrim,
-    /// `AUTOTUNE`
+    #[doc = "`AUTOTUNE`"]
     AutoTune,
-    /// `AUTOPILOT_ALTITUDE`
+    #[doc = "`AUTOPILOT_ALTITUDE`"]
     AutopilotAltitude,
-    /// `AUTOPILOT_PID`
+    #[doc = "`AUTOPILOT_CLIMB`"]
+    AutopilotClimb,
+    #[doc = "`AUTOPILOT_GUIDANCE`"]
+    AutopilotGuidance,
+    #[doc = "`AUTOPILOT_HEADING`"]
+    AutopilotHeading,
+    #[doc = "`AUTOPILOT_LANDING`"]
+    AutopilotLanding,
+    #[doc = "`AUTOPILOT_PID`"]
     AutopilotPid,
-    /// `AUTOPILOT_POSITION`
+    #[doc = "`AUTOPILOT_POSITION`"]
     AutopilotPosition,
-    /// `AUTOPILOT_STOP`
+    #[doc = "`AUTOPILOT_STOP`"]
     AutopilotStop,
-    /// `BARO`
+    #[doc = "`BARO`"]
     Baro,
-    /// `BATTERY`
+    #[doc = "`BATTERY`"]
     Battery,
-    /// `BLACKBOX_OUTPUT`
+    #[doc = "`BLACKBOX_OUTPUT`"]
     BlackboxOutput,
-    /// `CHIRP`
+    #[doc = "`CHIRP`"]
     Chirp,
-    /// `CRSF_LINK_STATISTICS_DOWN`
+    #[doc = "`CRSF_LINK_STATISTICS_DOWN`"]
     CrsfLinkStatisticsDown,
-    /// `CRSF_LINK_STATISTICS_PWR`
+    #[doc = "`CRSF_LINK_STATISTICS_PWR`"]
     CrsfLinkStatisticsPwr,
-    /// `CRSF_LINK_STATISTICS_UPLINK`
+    #[doc = "`CRSF_LINK_STATISTICS_UPLINK`"]
     CrsfLinkStatisticsUplink,
-    /// `CRUISE`
+    #[doc = "`CRUISE`"]
     Cruise,
-    /// `CURRENT_ANGLE`
+    #[doc = "`CURRENT_ANGLE`"]
     CurrentAngle,
-    /// `CURRENT_SENSOR`
+    #[doc = "`CURRENT_SENSOR`"]
     CurrentSensor,
-    /// `CYCLETIME`
+    #[doc = "`CYCLETIME`"]
     Cycletime,
-    /// `D_LPF`
+    #[doc = "`D_LPF`"]
     DLpf,
-    /// `D_MAX`
+    #[doc = "`D_MAX`"]
     DMax,
-    /// `D_MIN`
+    #[doc = "`D_MIN`"]
     DMin,
-    /// `DSHOT_RPM_ERRORS`
+    #[doc = "`DSHOT_RPM_ERRORS`"]
     DshotRpmErrors,
-    /// `DSHOT_RPM_TELEMETRY`
+    #[doc = "`DSHOT_RPM_TELEMETRY`"]
     DshotRpmTelemetry,
-    /// `DSHOT_TELEMETRY_COUNTS`
+    #[doc = "`DSHOT_TELEMETRY_COUNTS`"]
     DshotTelemetryCounts,
-    /// `DUAL_GYRO_DIFF`
+    #[doc = "`DUAL_GYRO_DIFF`"]
     DualGyroDiff,
-    /// `DUAL_GYRO_RAW`
+    #[doc = "`DUAL_GYRO_RAW`"]
     DualGyroRaw,
-    /// `DUAL_GYRO_SCALED`
+    #[doc = "`DUAL_GYRO_SCALED`"]
     DualGyroScaled,
-    /// `DYN_IDLE`
+    #[doc = "`DYN_IDLE`"]
     DynIdle,
-    /// `DYN_LPF`
+    #[doc = "`DYN_LPF`"]
     DynLpf,
-    /// `DYNAMIC_FILTER`
+    #[doc = "`DYNAMIC_FILTER`"]
     DynamicFilter,
-    /// `DYNAMIC_FILTER_FREQUENCY`
+    #[doc = "`DYNAMIC_FILTER_FREQUENCY`"]
     DynamicFilterFrequency,
-    /// `DYNAMIC_GYRO_LPF`
+    #[doc = "`DYNAMIC_GYRO_LPF`"]
     DynamicGyroLpf,
-    /// `ERPM`
+    #[doc = "`ERPM`"]
     Erpm,
-    /// `ESC_SENSOR`
+    #[doc = "`ESC_SENSOR`"]
     EscSensor,
-    /// `ESC_SENSOR_RPM`
+    #[doc = "`ESC_SENSOR_RPM`"]
     EscSensorRpm,
-    /// `ESC_SENSOR_TMP`
+    #[doc = "`ESC_SENSOR_TMP`"]
     EscSensorTmp,
-    /// `EZLANDING`
+    #[doc = "`EZLANDING`"]
     Ezlanding,
-    /// `FAILSAFE`
+    #[doc = "`FAILSAFE`"]
     Failsafe,
-    /// `FEEDFORWARD`
+    #[doc = "`FEEDFORWARD`"]
     Feedforward,
-    /// `FEEDFORWARD_LIMIT`
+    #[doc = "`FEEDFORWARD_LIMIT`"]
     FeedforwardLimit,
-    /// `FF_INTERPOLATED`
+    #[doc = "`FF_INTERPOLATED`"]
     FfInterpolated,
-    /// `FF_LIMIT`
+    #[doc = "`FF_LIMIT`"]
     FfLimit,
-    /// `FFT`
+    #[doc = "`FFT`"]
     Fft,
-    /// `FFT_FREQ`
+    #[doc = "`FFT_FREQ`"]
     FftFreq,
-    /// `FFT_TIME`
+    #[doc = "`FFT_TIME`"]
     FftTime,
-    /// `FLASH_TEST_PRBS`
+    #[doc = "`FLASH_TEST_PRBS`"]
     FlashTestPrbs,
-    /// `FLOW`
+    #[doc = "`FLIGHT_PLAN`"]
+    FlightPlan,
+    #[doc = "`FLOW`"]
     Flow,
-    /// `FLOW_RAW`
+    #[doc = "`FLOW_RAW`"]
     FlowRaw,
-    /// `FPORT`
+    #[doc = "`FPORT`"]
     Fport,
-    /// `GHST`
+    #[doc = "`GHST`"]
     Ghst,
-    /// `GHST_MSP`
+    #[doc = "`GHST_MSP`"]
     GhstMsp,
-    /// `GIMBAL`
+    #[doc = "`GIMBAL`"]
     Gimbal,
-    /// `GPS`
+    #[doc = "`GPS`"]
     Gps,
-    /// `GPS_CONNECTION`
+    #[doc = "`GPS_CONNECTION`"]
     GpsConnection,
-    /// `GPS_DOP`
+    #[doc = "`GPS_DOP`"]
     GpsDop,
-    /// `GPS_RESCUE_HEADING`
+    #[doc = "`GPS_RESCUE_HEADING`"]
     GpsRescueHeading,
-    /// `GPS_RESCUE_THROTTLE_PID`
+    #[doc = "`GPS_RESCUE_THROTTLE_PID`"]
     GpsRescueThrottlePid,
-    /// `GPS_RESCUE_TRACKING`
+    #[doc = "`GPS_RESCUE_TRACKING`"]
     GpsRescueTracking,
-    /// `GPS_RESCUE_VELOCITY`
+    #[doc = "`GPS_RESCUE_VELOCITY`"]
     GpsRescueVelocity,
-    /// `GYRO`
+    #[doc = "`GYRO`"]
     Gyro,
-    /// `GYRO_CALIBRATION`
+    #[doc = "`GYRO_CALIBRATION`"]
     GyroCalibration,
-    /// `GYRO_FILTERED`
+    #[doc = "`GYRO_FILTERED`"]
     GyroFiltered,
-    /// `GYRO_RAW`
+    #[doc = "`GYRO_RAW`"]
     GyroRaw,
-    /// `GYRO_SAMPLE`
+    #[doc = "`GYRO_SAMPLE`"]
     GyroSample,
-    /// `GYRO_SCALED`
+    #[doc = "`GYRO_SCALED`"]
     GyroScaled,
-    /// `HEADTRACKING`
+    #[doc = "`HEADTRACKING`"]
     Headtracking,
-    /// `IMU2`
+    #[doc = "`IMU2`"]
     Imu2,
-    /// `IRLOCK`
+    #[doc = "`IRLOCK`"]
     Irlock,
-    /// `ITERM_RELAX`
+    #[doc = "`ITERM_RELAX`"]
     ItermRelax,
-    /// `KALMAN_GAIN`
+    #[doc = "`KALMAN_GAIN`"]
     KalmanGain,
-    /// `LANDING`
+    #[doc = "`LANDING`"]
     Landing,
-    /// `LIDAR_TF`
+    #[doc = "`LAUNCH`"]
+    Launch,
+    #[doc = "`LIDAR_TF`"]
     LidarTf,
-    /// `LULU`
+    #[doc = "`LULU`"]
     Lulu,
-    /// `MAG_CALIB`
+    #[doc = "`MAG_CALIB`"]
     MagCalib,
-    /// `MAG_TASK_RATE`
+    #[doc = "`MAG_TASK_RATE`"]
     MagTaskRate,
-    /// `MAVLINK_TELEMETRY`
+    #[doc = "`MAVLINK_TELEMETRY`"]
     MavlinkTelemetry,
-    /// `MAX7456_SIGNAL`
+    #[doc = "`MAX7456_SIGNAL`"]
     Max7456Signal,
-    /// `MAX7456_SPICLOCK`
+    #[doc = "`MAX7456_SPICLOCK`"]
     Max7456Spiclock,
-    /// `MULTI_GYRO_DIFF`
+    #[doc = "`MULTI_GYRO_DIFF`"]
     MultiGyroDiff,
-    /// `MULTI_GYRO_RAW`
+    #[doc = "`MULTI_GYRO_RAW`"]
     MultiGyroRaw,
-    /// `MULTI_GYRO_SCALED`
+    #[doc = "`MULTI_GYRO_SCALED`"]
     MultiGyroScaled,
-    /// `NAV_YAW`
+    #[doc = "`NAV_YAW`"]
     NavYaw,
-    /// `NONE`
+    #[doc = "`NONE`"]
     None,
-    /// `OPTICALFLOW`
+    #[doc = "`OPTICALFLOW`"]
     Opticalflow,
-    /// `PCF8574`
+    #[doc = "`PB04`"]
+    Pb04,
+    #[doc = "`PCF8574`"]
     Pcf8574,
-    /// `PID_MEASUREMENT`
+    #[doc = "`PID_MEASUREMENT`"]
     PidMeasurement,
-    /// `PIDLOOP`
+    #[doc = "`PIDLOOP`"]
     Pidloop,
-    /// `PITOT`
+    #[doc = "`PITOT`"]
     Pitot,
-    /// `POS_EST`
+    #[doc = "`POS_EST`"]
     PosEst,
-    /// `POSITION_NAV`
+    #[doc = "`POSITION_EST`"]
+    PositionEst,
+    #[doc = "`POSITION_NAV`"]
     PositionNav,
-    /// `RANGEFINDER`
+    #[doc = "`RANGEFINDER`"]
     Rangefinder,
-    /// `RANGEFINDER_QUALITY`
+    #[doc = "`RANGEFINDER_QUALITY`"]
     RangefinderQuality,
-    /// `RATE_DYNAMICS`
+    #[doc = "`RATE_DYNAMICS`"]
     RateDynamics,
-    /// `RC_INTERPOLATION`
+    #[doc = "`RC_INTERPOLATION`"]
     RcInterpolation,
-    /// `RC_SMOOTHING`
+    #[doc = "`RC_SMOOTHING`"]
     RcSmoothing,
-    /// `RC_SMOOTHING_RATE`
+    #[doc = "`RC_SMOOTHING_RATE`"]
     RcSmoothingRate,
-    /// `RC_STATS`
+    #[doc = "`RC_STATS`"]
     RcStats,
-    /// `REM_FLIGHT_TIME`
+    #[doc = "`REM_FLIGHT_TIME`"]
     RemFlightTime,
-    /// `RPM_FILTER`
+    #[doc = "`RPM_FILTER`"]
     RpmFilter,
-    /// `RPM_FREQ`
+    #[doc = "`RPM_FREQ`"]
     RpmFreq,
-    /// `RPM_LIMIT`
+    #[doc = "`RPM_LIMIT`"]
     RpmLimit,
-    /// `RTH`
+    #[doc = "`RTH`"]
     Rth,
-    /// `RUNAWAY_TAKEOFF`
+    #[doc = "`RUNAWAY_TAKEOFF`"]
     RunawayTakeoff,
-    /// `RX_EXPRESSLRS_PHASELOCK`
+    #[doc = "`RX_EXPRESSLRS_PHASELOCK`"]
     RxExpresslrsPhaselock,
-    /// `RX_EXPRESSLRS_SPI`
+    #[doc = "`RX_EXPRESSLRS_SPI`"]
     RxExpresslrsSpi,
-    /// `RX_FRSKY_SPI`
+    #[doc = "`RX_FRSKY_SPI`"]
     RxFrskySpi,
-    /// `RX_SFHSS_SPI`
+    #[doc = "`RX_REDPINE_SPI`"]
+    RxRedpineSpi,
+    #[doc = "`RX_SFHSS_SPI`"]
     RxSfhssSpi,
-    /// `RX_SIGNAL_LOSS`
+    #[doc = "`RX_SIGNAL_LOSS`"]
     RxSignalLoss,
-    /// `RX_SPEKTRUM_SPI`
+    #[doc = "`RX_SPEKTRUM_SPI`"]
     RxSpektrumSpi,
-    /// `RX_STATE_TIME`
+    #[doc = "`RX_STATE_TIME`"]
     RxStateTime,
-    /// `RX_TIMING`
+    #[doc = "`RX_TIMING`"]
     RxTiming,
-    /// `S_TERM`
+    #[doc = "`S_TERM`"]
     STerm,
-    /// `SAG_COMP_VOLTAGE`
+    #[doc = "`SAG_COMP_VOLTAGE`"]
     SagCompVoltage,
-    /// `SBUS`
+    #[doc = "`SAG_COMPENSATION`"]
+    SagCompensation,
+    #[doc = "`SBUS`"]
     Sbus,
-    /// `SBUS2`
+    #[doc = "`SBUS2`"]
     Sbus2,
-    /// `SCHEDULER`
+    #[doc = "`SCHEDULER`"]
     Scheduler,
-    /// `SCHEDULER_DETERMINISM`
+    #[doc = "`SCHEDULER_DETERMINISM`"]
     SchedulerDeterminism,
-    /// `SDIO`
+    #[doc = "`SDIO`"]
     Sdio,
-    /// `SMARTAUDIO`
+    #[doc = "`SMARTAUDIO`"]
     Smartaudio,
-    /// `SMITH_PREDICTOR`
+    #[doc = "`SMITH_PREDICTOR`"]
     SmithPredictor,
-    /// `SPA`
+    #[doc = "`SPA`"]
     Spa,
-    /// `SPM_CELLS`
+    #[doc = "`SPM_CELLS`"]
     SpmCells,
-    /// `SPM_VARIO`
+    #[doc = "`SPM_VARIO`"]
     SpmVario,
-    /// `SPM_VS600`
+    #[doc = "`SPM_VS600`"]
     SpmVs600,
-    /// `STACK`
+    #[doc = "`STACK`"]
     Stack,
-    /// `TASK`
+    #[doc = "`TASK`"]
     Task,
-    /// `TIMING_ACCURACY`
+    #[doc = "`TIMING_ACCURACY`"]
     TimingAccuracy,
-    /// `TPA`
+    #[doc = "`TPA`"]
     Tpa,
-    /// `USB`
+    #[doc = "`UART_BIDIR`"]
+    UartBidir,
+    #[doc = "`UPT1`"]
+    Upt1,
+    #[doc = "`USB`"]
     Usb,
-    /// `VIBE`
+    #[doc = "`VELOCITY_EST`"]
+    VelocityEst,
+    #[doc = "`VIBE`"]
     Vibe,
-    /// `VTX_MSP`
+    #[doc = "`VTX_MSP`"]
     VtxMsp,
-    /// `VTX_TRAMP`
+    #[doc = "`VTX_TRAMP`"]
     VtxTramp,
-    /// `WING_SETPOINT`
+    #[doc = "`WING_SETPOINT`"]
     WingSetpoint,
 }
 #[allow(unused_qualifications)]
@@ -323,6 +349,10 @@ impl crate::units::Flag for DebugMode {
             Self::AutoTrim => "AUTOTRIM",
             Self::AutoTune => "AUTOTUNE",
             Self::AutopilotAltitude => "AUTOPILOT_ALTITUDE",
+            Self::AutopilotClimb => "AUTOPILOT_CLIMB",
+            Self::AutopilotGuidance => "AUTOPILOT_GUIDANCE",
+            Self::AutopilotHeading => "AUTOPILOT_HEADING",
+            Self::AutopilotLanding => "AUTOPILOT_LANDING",
             Self::AutopilotPid => "AUTOPILOT_PID",
             Self::AutopilotPosition => "AUTOPILOT_POSITION",
             Self::AutopilotStop => "AUTOPILOT_STOP",
@@ -365,6 +395,7 @@ impl crate::units::Flag for DebugMode {
             Self::FftFreq => "FFT_FREQ",
             Self::FftTime => "FFT_TIME",
             Self::FlashTestPrbs => "FLASH_TEST_PRBS",
+            Self::FlightPlan => "FLIGHT_PLAN",
             Self::Flow => "FLOW",
             Self::FlowRaw => "FLOW_RAW",
             Self::Fport => "FPORT",
@@ -390,6 +421,7 @@ impl crate::units::Flag for DebugMode {
             Self::ItermRelax => "ITERM_RELAX",
             Self::KalmanGain => "KALMAN_GAIN",
             Self::Landing => "LANDING",
+            Self::Launch => "LAUNCH",
             Self::LidarTf => "LIDAR_TF",
             Self::Lulu => "LULU",
             Self::MagCalib => "MAG_CALIB",
@@ -403,11 +435,13 @@ impl crate::units::Flag for DebugMode {
             Self::NavYaw => "NAV_YAW",
             Self::None => "NONE",
             Self::Opticalflow => "OPTICALFLOW",
+            Self::Pb04 => "PB04",
             Self::Pcf8574 => "PCF8574",
             Self::PidMeasurement => "PID_MEASUREMENT",
             Self::Pidloop => "PIDLOOP",
             Self::Pitot => "PITOT",
             Self::PosEst => "POS_EST",
+            Self::PositionEst => "POSITION_EST",
             Self::PositionNav => "POSITION_NAV",
             Self::Rangefinder => "RANGEFINDER",
             Self::RangefinderQuality => "RANGEFINDER_QUALITY",
@@ -425,6 +459,7 @@ impl crate::units::Flag for DebugMode {
             Self::RxExpresslrsPhaselock => "RX_EXPRESSLRS_PHASELOCK",
             Self::RxExpresslrsSpi => "RX_EXPRESSLRS_SPI",
             Self::RxFrskySpi => "RX_FRSKY_SPI",
+            Self::RxRedpineSpi => "RX_REDPINE_SPI",
             Self::RxSfhssSpi => "RX_SFHSS_SPI",
             Self::RxSignalLoss => "RX_SIGNAL_LOSS",
             Self::RxSpektrumSpi => "RX_SPEKTRUM_SPI",
@@ -432,6 +467,7 @@ impl crate::units::Flag for DebugMode {
             Self::RxTiming => "RX_TIMING",
             Self::STerm => "S_TERM",
             Self::SagCompVoltage => "SAG_COMP_VOLTAGE",
+            Self::SagCompensation => "SAG_COMPENSATION",
             Self::Sbus => "SBUS",
             Self::Sbus2 => "SBUS2",
             Self::Scheduler => "SCHEDULER",
@@ -447,7 +483,10 @@ impl crate::units::Flag for DebugMode {
             Self::Task => "TASK",
             Self::TimingAccuracy => "TIMING_ACCURACY",
             Self::Tpa => "TPA",
+            Self::UartBidir => "UART_BIDIR",
+            Self::Upt1 => "UPT1",
             Self::Usb => "USB",
+            Self::VelocityEst => "VELOCITY_EST",
             Self::Vibe => "VIBE",
             Self::VtxMsp => "VTX_MSP",
             Self::VtxTramp => "VTX_TRAMP",
@@ -474,435 +513,530 @@ impl DebugMode {
         match (raw, fw) {
             (
                 0u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Some(Self::None),
             (
                 1u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Cycletime),
             (1u32, Inav5) => Some(Self::Gyro),
             (1u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Agl),
             (
                 2u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Battery),
             (2u32, Inav5) => Some(Self::Agl),
             (2u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::FlowRaw),
             (
                 3u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::GyroFiltered),
             (3u32, Inav5) => Some(Self::FlowRaw),
             (3u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Flow),
             (
                 4u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Accelerometer),
             (4u32, Inav5) => Some(Self::Flow),
             (4u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Always),
             (
                 5u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Pidloop),
             (5u32, Inav5) => Some(Self::Sbus),
             (5u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::SagCompVoltage),
-            (6u32, Betaflight2025 | Betaflight2026) => Some(Self::RcInterpolation),
+            (6u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::RcInterpolation)
+            }
             (6u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::GyroScaled)
             }
             (6u32, Inav5) => Some(Self::Fport),
             (6u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Vibe),
-            (7u32, Betaflight2025 | Betaflight2026) => Some(Self::Anglerate),
+            (7u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Anglerate),
             (7u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::RcInterpolation)
             }
             (7u32, Inav5) => Some(Self::Always),
             (7u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Cruise),
-            (8u32, Betaflight2025 | Betaflight2026) => Some(Self::EscSensor),
+            (8u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::EscSensor),
             (8u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Anglerate)
             }
             (8u32, Inav5) => Some(Self::SagCompVoltage),
             (8u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::RemFlightTime),
-            (9u32, Betaflight2025 | Betaflight2026) => Some(Self::Scheduler),
+            (9u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Scheduler),
             (9u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::EscSensor)
             }
             (9u32, Inav5) => Some(Self::Vibe),
             (9u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Smartaudio),
-            (10u32, Betaflight2025 | Betaflight2026) => Some(Self::Stack),
+            (10u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Stack),
             (10u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Scheduler)
             }
             (10u32, Inav5) => Some(Self::Cruise),
             (10u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Acc),
-            (11u32, Betaflight2025 | Betaflight2026) => Some(Self::EscSensorRpm),
+            (11u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::EscSensorRpm)
+            }
             (11u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Stack)
             }
             (11u32, Inav5) => Some(Self::RemFlightTime),
             (11u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::NavYaw),
-            (12u32, Betaflight2025 | Betaflight2026) => Some(Self::EscSensorTmp),
+            (12u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::EscSensorTmp)
+            }
             (12u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::EscSensorRpm)
             }
             (12u32, Inav5) => Some(Self::Smartaudio),
             (12u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Pcf8574),
-            (13u32, Betaflight2025 | Betaflight2026) => Some(Self::Altitude),
+            (13u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Altitude),
             (13u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::EscSensorTmp)
             }
             (13u32, Inav5) => Some(Self::Acc),
             (13u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::DynamicGyroLpf),
-            (14u32, Betaflight2025 | Betaflight2026) => Some(Self::Fft),
+            (14u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Fft),
             (14u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Altitude)
             }
             (14u32, Inav5) => Some(Self::Erpm),
             (14u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::AutoLevel),
-            (15u32, Betaflight2025 | Betaflight2026) => Some(Self::FftTime),
+            (15u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::FftTime),
             (15u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Fft)
             }
             (15u32, Inav5) => Some(Self::RpmFilter),
             (15u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Altitude),
-            (16u32, Betaflight2025 | Betaflight2026) => Some(Self::FftFreq),
+            (16u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::FftFreq),
             (16u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::FftTime)
             }
             (16u32, Inav5) => Some(Self::RpmFreq),
             (16u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::AutoTrim),
-            (17u32, Betaflight2025 | Betaflight2026) => Some(Self::RxFrskySpi),
+            (17u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::RxFrskySpi)
+            }
             (17u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::FftFreq)
             }
             (17u32, Inav5) => Some(Self::NavYaw),
             (17u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::AutoTune),
-            (18u32, Betaflight2025 | Betaflight2026) => Some(Self::RxSfhssSpi),
+            (18u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::RxSfhssSpi)
+            }
             (18u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::RxFrskySpi)
             }
             (18u32, Inav5) => Some(Self::DynamicFilter),
             (18u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::RateDynamics),
-            (19u32, Betaflight2025 | Betaflight2026) => Some(Self::GyroRaw),
+            (19u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::GyroRaw),
             (19u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::RxSfhssSpi)
             }
             (19u32, Inav5) => Some(Self::DynamicFilterFrequency),
             (19u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::Landing),
-            (20u32, Betaflight2025 | Betaflight2026) => Some(Self::MultiGyroRaw),
+            (20u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::MultiGyroRaw)
+            }
             (20u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::GyroRaw)
             }
             (20u32, Inav5) => Some(Self::Irlock),
             (20u32, Inav6 | Inav7 | Inav8 | Inav9) => Some(Self::PosEst),
-            (21u32, Betaflight2025 | Betaflight2026) => Some(Self::MultiGyroDiff),
+            (21u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::MultiGyroDiff)
+            }
             (21u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::DualGyroRaw)
             }
             (21u32, Inav5) => Some(Self::KalmanGain),
             (21u32, Inav8 | Inav9) => Some(Self::AdaptiveFilter),
-            (22u32, Betaflight2025 | Betaflight2026) => Some(Self::Max7456Signal),
+            (22u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::Max7456Signal)
+            }
             (22u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::DualGyroDiff)
             }
             (22u32, Inav5) => Some(Self::PidMeasurement),
             (22u32, Inav8 | Inav9) => Some(Self::Headtracking),
-            (23u32, Betaflight2025 | Betaflight2026) => Some(Self::Max7456Spiclock),
+            (23u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::Max7456Spiclock)
+            }
             (23u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Max7456Signal)
             }
             (23u32, Inav5) => Some(Self::SpmCells),
             (23u32, Inav8 | Inav9) => Some(Self::Gps),
-            (24u32, Betaflight2025 | Betaflight2026) => Some(Self::Sbus),
+            (24u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Sbus),
             (24u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Max7456Spiclock)
             }
             (24u32, Inav5) => Some(Self::SpmVs600),
             (24u32, Inav8 | Inav9) => Some(Self::Lulu),
-            (25u32, Betaflight2025 | Betaflight2026) => Some(Self::Fport),
+            (25u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Fport),
             (25u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Sbus)
             }
             (25u32, Inav5) => Some(Self::SpmVario),
             (25u32, Inav8 | Inav9) => Some(Self::Sbus2),
-            (26u32, Betaflight2025 | Betaflight2026) => Some(Self::Rangefinder),
+            (26u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::Rangefinder)
+            }
             (26u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Fport)
             }
             (26u32, Inav5) => Some(Self::Pcf8574),
-            (27u32, Betaflight2025 | Betaflight2026) => Some(Self::RangefinderQuality),
+            (27u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::RangefinderQuality)
+            }
             (27u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::Rangefinder)
             }
             (27u32, Inav5) => Some(Self::DynamicGyroLpf),
-            (28u32, Betaflight2025 | Betaflight2026) => Some(Self::Opticalflow),
+            (28u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::Opticalflow)
+            }
             (28u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::RangefinderQuality)
             }
             (28u32, Inav5) => Some(Self::AutoLevel),
             (
                 29u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::LidarTf),
             (29u32, Inav5) => Some(Self::Imu2),
             (
                 30u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::AdcInternal),
             (30u32, Inav5) => Some(Self::Altitude),
             (
                 31u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RunawayTakeoff),
             (31u32, Inav5) => Some(Self::SmithPredictor),
             (
                 32u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Sdio),
             (32u32, Inav5) => Some(Self::AutoTrim),
             (
                 33u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::CurrentSensor),
             (33u32, Inav5) => Some(Self::AutoTune),
             (
                 34u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Usb),
             (34u32, Inav5) => Some(Self::RateDynamics),
             (
                 35u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Smartaudio),
             (35u32, Inav5) => Some(Self::Landing),
             (
                 36u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Rth),
             (
                 37u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::ItermRelax),
             (
                 38u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::AcroTrainer),
             (
                 39u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RcSmoothing),
             (
                 40u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RxSignalLoss),
             (
                 41u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RcSmoothingRate),
             (
                 42u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::AntiGravity),
             (
                 43u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::DynLpf),
             (
                 44u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RxSpektrumSpi),
             (
                 45u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::DshotRpmTelemetry),
             (
                 46u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RpmFilter),
-            (47u32, Betaflight2025 | Betaflight2026) => Some(Self::DMax),
+            (47u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::DMax),
             (47u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::DMin)
             }
             (
                 48u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::AcCorrection),
             (
                 49u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::AcError),
-            (50u32, Betaflight2025 | Betaflight2026) => Some(Self::MultiGyroScaled),
+            (50u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::MultiGyroScaled)
+            }
             (50u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::DualGyroScaled)
             }
             (
                 51u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::DshotRpmErrors),
             (
                 52u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::CrsfLinkStatisticsUplink),
             (
                 53u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::CrsfLinkStatisticsPwr),
             (
                 54u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::CrsfLinkStatisticsDown),
             (
                 55u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Baro),
-            (56u32, Betaflight2025 | Betaflight2026) => Some(Self::AutopilotAltitude),
+            (56u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::AutopilotAltitude)
+            }
             (56u32, Betaflight4_2 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5) => {
                 Some(Self::GpsRescueThrottlePid)
             }
             (
                 57u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::DynIdle),
             (
                 58u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_3
+                | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::FeedforwardLimit),
             (58u32, Betaflight4_2) => Some(Self::FfLimit),
             (
                 59u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_3
+                | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Feedforward),
             (59u32, Betaflight4_2) => Some(Self::FfInterpolated),
             (
                 60u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::BlackboxOutput),
             (
                 61u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::GyroSample),
             (
                 62u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::RxTiming),
             (
                 63u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_3
+                | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::DLpf),
             (
                 64u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_3
+                | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::VtxTramp),
             (
                 65u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_3
+                | Betaflight4_4 | Betaflight4_5,
             ) => Some(Self::Ghst),
-            (66u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::GhstMsp)
-            }
+            (
+                66u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::GhstMsp),
             (66u32, Betaflight4_3) => Some(Self::SchedulerDeterminism),
-            (67u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::SchedulerDeterminism)
-            }
+            (
+                67u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::SchedulerDeterminism),
             (67u32, Betaflight4_3) => Some(Self::TimingAccuracy),
-            (68u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::TimingAccuracy)
-            }
+            (
+                68u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::TimingAccuracy),
             (68u32, Betaflight4_3) => Some(Self::RxExpresslrsSpi),
-            (69u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::RxExpresslrsSpi)
-            }
+            (
+                69u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::RxExpresslrsSpi),
             (69u32, Betaflight4_3) => Some(Self::RxExpresslrsPhaselock),
-            (70u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::RxExpresslrsPhaselock)
-            }
+            (
+                70u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::RxExpresslrsPhaselock),
             (70u32, Betaflight4_3) => Some(Self::RxStateTime),
-            (71u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::RxStateTime)
+            (
+                71u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::RxStateTime),
+            (
+                72u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::GpsRescueVelocity),
+            (
+                73u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::GpsRescueHeading),
+            (
+                74u32,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_4
+                | Betaflight4_5,
+            ) => Some(Self::GpsRescueTracking),
+            (75u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::GpsConnection)
             }
-            (72u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::GpsRescueVelocity)
-            }
-            (73u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::GpsRescueHeading)
-            }
-            (74u32, Betaflight2025 | Betaflight2026 | Betaflight4_4 | Betaflight4_5) => {
-                Some(Self::GpsRescueTracking)
-            }
-            (75u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::GpsConnection),
             (75u32, Betaflight4_4) => Some(Self::Attitude),
-            (76u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::Attitude),
+            (76u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::Attitude)
+            }
             (76u32, Betaflight4_4) => Some(Self::VtxMsp),
-            (77u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::VtxMsp),
+            (77u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::VtxMsp)
+            }
             (77u32, Betaflight4_4) => Some(Self::GpsDop),
-            (78u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::GpsDop),
+            (78u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::GpsDop)
+            }
             (78u32, Betaflight4_4) => Some(Self::Failsafe),
-            (79u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::Failsafe),
-            (80u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::GyroCalibration),
-            (81u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::AngleMode),
-            (82u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::AngleTarget),
-            (83u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::CurrentAngle),
-            (84u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => {
+            (79u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::Failsafe)
+            }
+            (80u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::GyroCalibration)
+            }
+            (81u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::AngleMode)
+            }
+            (82u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::AngleTarget)
+            }
+            (83u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::CurrentAngle)
+            }
+            (84u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
                 Some(Self::DshotTelemetryCounts)
             }
-            (85u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::RpmLimit),
-            (86u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::RcStats),
-            (87u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::MagCalib),
-            (88u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::MagTaskRate),
-            (89u32, Betaflight2025 | Betaflight2026 | Betaflight4_5) => Some(Self::Ezlanding),
-            (90u32, Betaflight2025 | Betaflight2026) => Some(Self::Tpa),
-            (91u32, Betaflight2025 | Betaflight2026) => Some(Self::STerm),
-            (92u32, Betaflight2025 | Betaflight2026) => Some(Self::Spa),
-            (93u32, Betaflight2025 | Betaflight2026) => Some(Self::Task),
-            (94u32, Betaflight2025 | Betaflight2026) => Some(Self::Gimbal),
-            (95u32, Betaflight2025 | Betaflight2026) => Some(Self::WingSetpoint),
+            (85u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::RpmLimit)
+            }
+            (86u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::RcStats)
+            }
+            (87u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::MagCalib)
+            }
+            (88u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::MagTaskRate)
+            }
+            (89u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_5) => {
+                Some(Self::Ezlanding)
+            }
+            (90u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Tpa),
+            (91u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::STerm),
+            (92u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Spa),
+            (93u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Task),
+            (94u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => Some(Self::Gimbal),
+            (95u32, Betaflight2025 | Betaflight2026_12 | Betaflight2026_6) => {
+                Some(Self::WingSetpoint)
+            }
             (96u32, Betaflight2025) => Some(Self::AutopilotPosition),
-            (96u32, Betaflight2026) => Some(Self::Chirp),
+            (96u32, Betaflight2026_12 | Betaflight2026_6) => Some(Self::Chirp),
             (97u32, Betaflight2025) => Some(Self::Chirp),
-            (97u32, Betaflight2026) => Some(Self::FlashTestPrbs),
+            (97u32, Betaflight2026_12 | Betaflight2026_6) => Some(Self::FlashTestPrbs),
             (98u32, Betaflight2025) => Some(Self::FlashTestPrbs),
-            (98u32, Betaflight2026) => Some(Self::MavlinkTelemetry),
+            (98u32, Betaflight2026_12 | Betaflight2026_6) => Some(Self::MavlinkTelemetry),
             (99u32, Betaflight2025) => Some(Self::MavlinkTelemetry),
-            (99u32, Betaflight2026) => Some(Self::AutopilotPid),
-            (100u32, Betaflight2026) => Some(Self::PositionNav),
-            (101u32, Betaflight2026) => Some(Self::AutopilotStop),
-            (102u32, Betaflight2026) => Some(Self::Pitot),
+            (99u32, Betaflight2026_12 | Betaflight2026_6) => Some(Self::AutopilotPid),
+            (100u32, Betaflight2026_12 | Betaflight2026_6) => Some(Self::PositionNav),
+            (101u32, Betaflight2026_12 | Betaflight2026_6) => Some(Self::AutopilotStop),
+            (102u32, Betaflight2026_12) => Some(Self::Pitot),
+            (103u32, Betaflight2026_12) => Some(Self::PositionEst),
+            (104u32, Betaflight2026_12) => Some(Self::AutopilotHeading),
+            (105u32, Betaflight2026_12) => Some(Self::RxRedpineSpi),
+            (106u32, Betaflight2026_12) => Some(Self::Launch),
+            (107u32, Betaflight2026_12) => Some(Self::VelocityEst),
+            (108u32, Betaflight2026_12) => Some(Self::SagCompensation),
+            (109u32, Betaflight2026_12) => Some(Self::Upt1),
+            (110u32, Betaflight2026_12) => Some(Self::FlightPlan),
+            (111u32, Betaflight2026_12) => Some(Self::AutopilotClimb),
+            (112u32, Betaflight2026_12) => Some(Self::AutopilotGuidance),
+            (113u32, Betaflight2026_12) => Some(Self::AutopilotLanding),
+            (114u32, Betaflight2026_12) => Some(Self::UartBidir),
+            (115u32, Betaflight2026_12) => Some(Self::Pb04),
             _ => {
                 #[allow(clippy::redundant_closure_call)]
                 (|raw| tracing::error!("invalid debug mode: {raw}"))(raw);

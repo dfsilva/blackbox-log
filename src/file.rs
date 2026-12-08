@@ -33,9 +33,14 @@ impl<'data> File<'data> {
     /// be able to eliminate bounds checks and skips the `Option`
     /// wrapper.
     pub fn iter(&self) -> impl Iterator<Item = ParseResult<Headers<'data>>> + '_ {
-        self.offsets
-            .iter()
-            .map(|&offset| Headers::parse(&self.data[offset..]))
+        self.offsets.iter().enumerate().map(|(index, &start)| {
+            let data = if let Some(&next) = self.offsets.get(index + 1) {
+                &self.data[start..next]
+            } else {
+                &self.data[start..]
+            };
+            Headers::parse(data)
+        })
     }
 
     /// Attempts to parse the headers of the `index`-th log. Returns `None` if

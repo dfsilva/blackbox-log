@@ -1,27 +1,27 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "_serde", derive(serde::Serialize))]
-/// The current failsafe phase.
+#[doc = "The current failsafe phase."]
 #[non_exhaustive]
 pub enum FailsafePhase {
-    /// `AUTOPILOT`
+    #[doc = "`AUTOPILOT`"]
     Autopilot,
-    /// `GPS_RESCUE`
+    #[doc = "`GPS_RESCUE`"]
     GpsRescue,
-    /// `IDLE`
+    #[doc = "`IDLE`"]
     Idle,
-    /// `LANDED`
+    #[doc = "`LANDED`"]
     Landed,
-    /// `LANDING`
+    #[doc = "`LANDING`"]
     Landing,
-    /// `RETURN_TO_HOME`
+    #[doc = "`RETURN_TO_HOME`"]
     ReturnToHome,
-    /// `RX_LOSS_DETECTED`
+    #[doc = "`RX_LOSS_DETECTED`"]
     RxLossDetected,
-    /// `RX_LOSS_IDLE`
+    #[doc = "`RX_LOSS_IDLE`"]
     RxLossIdle,
-    /// `RX_LOSS_MONITORING`
+    #[doc = "`RX_LOSS_MONITORING`"]
     RxLossMonitoring,
-    /// `RX_LOSS_RECOVERED`
+    #[doc = "`RX_LOSS_RECOVERED`"]
     RxLossRecovered,
     Unknown,
 }
@@ -62,45 +62,47 @@ impl FailsafePhase {
         match (raw, fw) {
             (
                 0u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Self::Idle,
             (
                 1u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8 | Inav9,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5 | Inav5 | Inav6 | Inav7 | Inav8
+                | Inav9,
             ) => Self::RxLossDetected,
             (
                 2u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Self::Landing,
             (2u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Self::RxLossIdle,
             (
                 3u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Self::Landed,
             (3u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Self::ReturnToHome,
             (
                 4u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Self::RxLossMonitoring,
             (4u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Self::Landing,
             (
                 5u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Self::RxLossRecovered,
             (5u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Self::Landed,
             (
                 6u32,
-                Betaflight2025 | Betaflight2026 | Betaflight4_2 | Betaflight4_3 | Betaflight4_4
-                | Betaflight4_5,
+                Betaflight2025 | Betaflight2026_12 | Betaflight2026_6 | Betaflight4_2
+                | Betaflight4_3 | Betaflight4_4 | Betaflight4_5,
             ) => Self::GpsRescue,
             (6u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Self::RxLossMonitoring,
-            (7u32, Betaflight2026) => Self::Autopilot,
+            (7u32, Betaflight2026_12 | Betaflight2026_6) => Self::Autopilot,
             (7u32, Inav5 | Inav6 | Inav7 | Inav8 | Inav9) => Self::RxLossRecovered,
             _ => {
                 #[allow(clippy::redundant_closure_call)]
